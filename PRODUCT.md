@@ -56,6 +56,10 @@ Company facts: Black Pug Ltd, registered in England & Wales, Company No. 1065777
   - The founder section stays text-only. Do not use `wp-content/uploads/2024/01/headshot.jpg`.
   - No security qualifications are listed. Bug bounty experience and CVP access are the security proof.
   - There is no public AI or agent artefact yet, so the AI service lists capabilities only.
+  - Detailed role history and client context live on Garry's LinkedIn; the site links there rather than listing them.
+  - The cartoon logo stays in the header.
+  - Garry reads and answers every enquiry sent to info@, and the site can say so.
+  - "50+ projects across six industry sectors" is confirmed and may be used in copy.
 
 ## Product Principles
 

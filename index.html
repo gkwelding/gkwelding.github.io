@@ -134,6 +134,7 @@ section{padding:6rem 0}
 .btn-primary:hover{background:var(--teal-dark);color:#fff}
 .dark .btn-primary{background:var(--teal-light);color:var(--ink)}
 .dark .btn-primary:hover{background:#b3d6d1;color:var(--ink)}
+.dark .btn-primary:focus-visible{outline-color:var(--on-dark)}
 .btn-secondary{background:transparent;color:var(--ink);border-color:var(--ink)}
 .btn-secondary:hover{background:var(--ink);color:var(--paper)}
 .dark .btn-secondary{color:var(--on-dark);border-color:rgba(242,241,236,.45)}
@@ -158,51 +159,52 @@ section{padding:6rem 0}
 .hero-copy{max-width:min(36rem,52%)}
 /* anchored to the content column so wide monitors don't open a gap */
 .hero-photo{position:absolute;top:0;bottom:0;right:max(0px,calc(50% - 50rem));width:min(56rem,54%);margin:0}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:45% 45%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 28%,#000 88%,transparent 100%)}
+/* fade all four edges: the photo's black is a touch darker than --black */
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:45% 45%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 28%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
 #hero h1{margin-bottom:1.5rem;width:min(44rem,60vw)}
 #hero .lead{color:var(--on-dark-muted);margin-bottom:2.25rem}
 .hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
-.hero-alt{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-top:1.25rem;font-size:var(--fs-meta);color:var(--on-dark-muted)}
+.hero-alt{margin-top:1.25rem;font-size:var(--fs-meta);color:var(--on-dark-muted)}
 .hero-alt .addr{color:var(--on-dark);font-weight:700;user-select:all}
-.hero-alt .copy-status{flex-basis:100%}
 
 /* Clients */
 .clients{padding:2.25rem 0;border-top:1px solid rgba(242,241,236,.1)}
 .clients-inner{display:flex;flex-wrap:wrap;align-items:baseline;gap:.75rem 2.5rem}
 .clients-label{font-size:var(--fs-meta);color:var(--on-dark-muted)}
-.clients-more{flex-basis:100%;font-size:var(--fs-meta)}
 .client-list{display:flex;flex-wrap:wrap;gap:.5rem 2.25rem;list-style:none;font-size:1.25rem;font-weight:700;letter-spacing:-.01em;color:var(--on-dark)}
 
 /* About / founder */
 .founder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem 4rem;align-items:start}
 .founder h2{line-height:1.04}
 .founder-role{margin-top:.75rem;color:var(--muted)}
-.founder-link{margin-top:1.25rem;font-weight:700}
+.founder-link{font-weight:700}
+.founder-link a,.email-addr{display:inline-flex;align-items:center;min-height:44px}
 .founder-body p{margin-bottom:1.25rem}
 .founder-body p:first-child{font-size:var(--fs-lead);line-height:1.55}
 
 /* Services */
 #services{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .services-head{margin-bottom:3rem}
-.service,.also{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.5rem 4rem;padding:3rem 0;border-top:1px solid var(--line)}
+.service{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.5rem 4rem;padding:3rem 0;border-top:1px solid var(--line)}
 .service h3{margin-bottom:.75rem}
 .service-summary{color:var(--muted)}
 .service ul{list-style:none;display:grid;gap:1rem;max-width:38rem}
 .service li{position:relative;padding-left:1.5rem}
 .service li::before{content:"";position:absolute;left:0;top:.7em;width:.5rem;height:.5rem;border-radius:50%;background:var(--teal)}
 .service-note{margin-top:1.25rem;font-size:var(--fs-meta);color:var(--muted);max-width:38rem}
-.service-proof{margin-top:1rem;font-size:.9375rem}
+.service-proof{margin-top:1rem}
 .service-cta{margin-top:1.25rem;font-weight:700}
 .service-cta a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
 .service-cta svg{width:18px;height:18px;flex-shrink:0}
-.also{border-bottom:1px solid var(--line)}
-.also h3{font-size:1.25rem}
-.also p:not(.service-cta){color:var(--muted);margin-bottom:1rem}
+.also{padding:2rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted);max-width:40rem}
+.also strong{color:var(--ink)}
+.also a{font-weight:700;white-space:nowrap}
 
 /* Contact */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem 4rem;align-items:center}
 #contact h2{margin-bottom:1.25rem}
 #contact .lead{color:var(--on-dark-muted);margin-bottom:1rem}
-.contact-tip{color:var(--on-dark-muted);margin-bottom:2.5rem}
+.contact-tip{color:var(--on-dark-muted)}
 .email-line{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem}
 .email-addr{font-weight:700;letter-spacing:-.02em;font-size:clamp(1.5rem,1.1rem + 1.6vw,2.25rem);color:var(--on-dark)!important;text-decoration-color:var(--teal-light)!important;overflow-wrap:anywhere}
 .copy-status{font-size:var(--fs-meta);color:var(--teal-light)}
@@ -236,7 +238,12 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
   .hero-photo{position:relative;top:auto;bottom:auto;right:auto;width:auto;height:clamp(200px,48vw,320px);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 65%,transparent 100%);mask-image:linear-gradient(180deg,#000 65%,transparent 100%)}
   .hero-photo img{width:150%;max-width:none;height:auto;margin:-25% 0 0 -25%;-webkit-mask-image:none;mask-image:none}
   .hero-inner{min-height:0;padding-top:0;padding-bottom:3.5rem}
-  .founder,.service,.also{grid-template-columns:1fr;gap:1.5rem}
+  .founder,.service,.contact-grid{grid-template-columns:1fr;gap:1.5rem}
+  /* single column: read about the service before the email link */
+  .service{gap:0}
+  .service > div:first-child{display:contents}
+  .service > div:last-child{margin-top:1.5rem}
+  .service .service-cta{order:2}
 }
 @media (max-width:640px){
   :root{--header-h:64px}
@@ -250,7 +257,7 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
   .client-list{font-size:1.125rem;gap:.375rem 1.5rem}
   .hero-actions{flex-direction:column}
   .hero-actions .btn{width:100%}
-  .service,.also{padding:2.25rem 0}
+  .service{padding:2.25rem 0}
   .footer-inner{flex-direction:column;align-items:flex-start}
   .footer-links{margin-left:-.75rem}
 }
@@ -280,8 +287,8 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
   </figure>
   <div class="container hero-inner">
     <div class="hero-copy">
-      <h1>Senior, hands&#8209;on help with&nbsp;AI, software and security.</h1>
-      <p class="lead">You work directly with Garry Welding, who has 25+ years in software engineering. Black Pug Ltd builds agentic AI systems, engineers software that lasts, and tests and secures what you already run.</p>
+      <h1>AI, software and security work, led by the engineer you talk&nbsp;to.</h1>
+      <p class="lead">You work directly with Garry Welding: 25+ years in software engineering, bug bounty experience and access to Anthropic's Cyber Verification Program. Black Pug Ltd builds agentic AI systems, engineers software that lasts, and tests and secures what you already run.</p>
       <div class="hero-actions">
         <a href="mailto:info@blackpugltd.com?subject=Enquiry%20from%20blackpugltd.com" class="btn btn-primary">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -292,11 +299,9 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M19 12l-7 7-7-7"/></svg>
         </a>
       </div>
-      <div class="hero-alt">
-        <p>Or write to <span class="addr">info@blackpugltd.com</span></p>
-        <button type="button" class="btn btn-secondary btn-sm copy-btn" data-status="heroCopyStatus" hidden>Copy address</button>
-        <p class="copy-status" id="heroCopyStatus" role="status" aria-live="polite"></p>
-      </div>
+      <p class="hero-alt">
+        Or write to <span class="addr">info@blackpugltd.com</span>
+      </p>
     </div>
   </div>
 </section>
@@ -313,7 +318,6 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
       <li>Dixons Carphone</li>
       <li>Mamas &amp; Papas</li>
     </ul>
-    <p class="clients-more"><a href="https://www.linkedin.com/in/garry-welding/" target="_blank" rel="noopener noreferrer">See Garry's experience on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></p>
   </div>
 </section>
 
@@ -322,12 +326,12 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
   <div class="container founder">
     <div>
       <h2>Garry Welding</h2>
-      <p class="founder-role">Founder and lead consultant, Black&nbsp;Pug&nbsp;Ltd</p>
-      <p class="founder-link"><a href="https://www.linkedin.com/in/garry-welding/" target="_blank" rel="noopener noreferrer">Garry's full experience on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      <p class="founder-role">Founder and lead consultant</p>
     </div>
     <div class="founder-body measure">
-      <p>Garry has worked as a lead developer, team leader and head of department. Today his work centres on AI and agentic systems, software engineering and security.</p>
+      <p>Garry has worked as a lead developer, team leader and head of department, delivering 50+ projects across six industry sectors. Today his work centres on AI and agentic systems, software engineering and security.</p>
       <p>He leads every engagement himself and brings in trusted associates when a project needs more hands.</p>
+      <p class="founder-link"><a href="https://www.linkedin.com/in/garry-welding/" target="_blank" rel="noopener noreferrer">Garry's full experience on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></p>
     </div>
   </div>
 </section>
@@ -347,7 +351,7 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
       </div>
       <div>
         <ul>
-          <li>Agents built on Claude and other large language models, using tool use and MCP integrations to work with your data and services.</li>
+          <li>Agents built on Claude and other large language models, using tool use and Model Context Protocol (MCP) integrations to work with your data and services.</li>
           <li>Agentic workflows and automation pipelines connected to the systems you already run.</li>
           <li>LLM-powered features added to existing products.</li>
           <li>Evaluations and testing, so you can measure how an AI system behaves before it ships.</li>
@@ -387,29 +391,20 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
       </div>
     </article>
 
-    <div class="also service">
-      <div>
-        <h3>Also: building and leading software teams</h3>
-        <p class="service-cta"><a href="mailto:info@blackpugltd.com?subject=Team%20building%20and%20leadership%20enquiry"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email about team building</a></p>
-      </div>
-      <div>
-        <p>Drawing on Garry's experience building and leading teams:</p>
-        <ul>
-          <li>Finding and hiring the right technical people.</li>
-          <li>Setting up the processes and habits that help a team deliver.</li>
-          <li>Mentoring and training your team leads.</li>
-        </ul>
-      </div>
-    </div>
+    <p class="also"><strong>Also:</strong> help building and leading software teams, from hiring the right technical people to setting up the habits that help a team deliver and mentoring your team leads. <a href="mailto:info@blackpugltd.com?subject=Team%20building%20and%20leadership%20enquiry">Email about team building</a></p>
   </div>
 </section>
 
 <!-- Contact -->
 <section id="contact" class="dark">
   <div class="container">
+    <div class="contact-grid">
+    <div>
     <h2>Tell us what you need</h2>
-    <p class="lead measure">An AI build, an engineering problem or a security review: email us and we'll reply within one business day.</p>
+    <p class="lead measure">An AI build, an engineering problem or a security review: Garry reads every enquiry and replies within one business day.</p>
     <p class="contact-tip measure">Useful to include: what you're working on, your timescale and any deadline.</p>
+    </div>
+    <div>
     <div class="email-line">
       <a class="email-addr" href="mailto:info@blackpugltd.com?subject=Enquiry%20from%20blackpugltd.com">info@blackpugltd.com</a>
       <button type="button" class="btn btn-secondary btn-sm copy-btn" data-status="copyStatus" hidden>Copy address</button>
@@ -420,6 +415,8 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         Message Garry on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
       </a>
+    </div>
+    </div>
     </div>
   </div>
 </section>
@@ -460,27 +457,21 @@ if (navigator.clipboard) {
   });
 }
 
-// Mark the section in view in the nav
+// Mark the section in view in the nav: the last one whose top has passed 30% of the viewport
 const navLinks = document.querySelectorAll('.nav-links a');
-const spy = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    navLinks.forEach(a => {
-      if (a.getAttribute('href') === '#' + entry.target.id) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
-    });
+const sections = ['hero', 'about', 'services', 'contact'].map(id => document.getElementById(id));
+function markCurrent() {
+  let current = sections[0];
+  for (const s of sections) if (s.getBoundingClientRect().top <= innerHeight * 0.3) current = s;
+  // the contact section is short, so at the very bottom it may never pass that line
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = sections[sections.length - 1];
+  navLinks.forEach(a => {
+    if (a.getAttribute('href') === '#' + current.id) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
   });
-}, { rootMargin: '-20% 0px -70% 0px' });
-['hero', 'about', 'services', 'contact'].forEach(id => spy.observe(document.getElementById(id)));
-// The contact section is short, so it may never reach the band: mark it at the bottom of the page
-addEventListener('scroll', () => {
-  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
-    navLinks.forEach(a => {
-      if (a.getAttribute('href') === '#contact') a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
-    });
-  }
-}, { passive: true });
+}
+addEventListener('scroll', markCurrent, { passive: true });
+markCurrent();
 </script>
 </body>
 </html>
