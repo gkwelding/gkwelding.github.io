@@ -58,7 +58,8 @@ Company facts: Black Pug Ltd, registered in England & Wales, Company No. 1065777
   - There is no public AI or agent artefact yet, so the AI service lists capabilities only.
   - Detailed role history and client context live on Garry's LinkedIn; the site links there rather than listing them.
   - The cartoon logo stays in the header.
-  - Garry reads and answers every enquiry sent to info@, and the site can say so.
+  - Garry reads and answers every enquiry sent to info@ within one business day, and the site can say so.
+  - After an enquiry, if the work is a good fit, Garry suggests a short call to scope it.
   - "50+ projects across six industry sectors" is confirmed and may be used in copy.
 
 ## Product Principles

@@ -149,7 +149,7 @@ section{padding:6rem 0}
 .nav-links{display:flex;list-style:none;gap:.5rem;align-items:center}
 .nav-links a:not(.btn){display:inline-flex;align-items:center;min-height:44px;padding:0 .875rem;color:var(--on-dark-muted)!important;font-size:.9375rem;text-decoration:none}
 .nav-links a:not(.btn):hover{color:var(--on-dark)!important}
-.nav-links a[aria-current]{color:var(--on-dark)!important;text-decoration:underline;text-decoration-color:var(--teal-light);text-underline-offset:.45em;text-decoration-thickness:2px}
+.nav-links a:not(.btn)[aria-current]{color:var(--on-dark)!important;text-decoration:underline;text-decoration-color:var(--teal-light);text-underline-offset:.45em;text-decoration-thickness:2px}
 .nav-links li:last-child{margin-left:.5rem}
 .nav-links .btn[aria-current]{border-color:var(--teal-light);color:var(--teal-light)}
 
@@ -165,7 +165,7 @@ section{padding:6rem 0}
 #hero .lead{color:var(--on-dark-muted);margin-bottom:2.25rem}
 .hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
 .hero-alt{margin-top:1.25rem;font-size:var(--fs-meta);color:var(--on-dark-muted)}
-.hero-alt .addr{color:var(--on-dark);font-weight:700;user-select:all}
+.hero-alt a{color:var(--on-dark)!important;font-weight:700}
 
 /* Clients */
 .clients{padding:2.25rem 0;border-top:1px solid rgba(242,241,236,.1)}
@@ -177,6 +177,8 @@ section{padding:6rem 0}
 .founder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem 4rem;align-items:start}
 .founder h2{line-height:1.04}
 .founder-role{margin-top:.75rem;color:var(--muted)}
+.founder-facts{list-style:none;margin-top:1.75rem;display:grid;gap:.375rem;font-size:var(--fs-meta);color:var(--muted)}
+.founder-facts strong{color:var(--ink)}
 .founder-link{font-weight:700}
 .founder-link a,.email-addr{display:inline-flex;align-items:center;min-height:44px}
 .founder-body p{margin-bottom:1.25rem}
@@ -185,18 +187,22 @@ section{padding:6rem 0}
 /* Services */
 #services{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .services-head{margin-bottom:3rem}
-.service{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.5rem 4rem;padding:3rem 0;border-top:1px solid var(--line)}
+.service{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:0 4rem;padding:3rem 0;border-top:1px solid var(--line)}
+/* desktop: list on the right spans both rows; the email link sits under the summary */
+.service > div:nth-of-type(2){grid-column:2;grid-row:1 / span 2}
 .service h3{margin-bottom:.75rem}
 .service-summary{color:var(--muted)}
 .service ul{list-style:none;display:grid;gap:1rem;max-width:38rem}
 .service li{position:relative;padding-left:1.5rem}
 .service li::before{content:"";position:absolute;left:0;top:.7em;width:.5rem;height:.5rem;border-radius:50%;background:var(--teal)}
 .service-note{margin-top:1.25rem;font-size:var(--fs-meta);color:var(--muted);max-width:38rem}
-.service-proof{margin-top:1rem}
-.service-cta{margin-top:1.25rem;font-weight:700}
+.service-proof{margin-top:1rem;color:var(--muted)}
+.service-cta{grid-column:1;grid-row:2;align-self:start;margin-top:1.25rem;font-weight:700}
+.cta-addr{display:block;font-weight:400;font-size:var(--fs-meta);color:var(--muted)}
 .service-cta a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
 .service-cta svg{width:18px;height:18px;flex-shrink:0}
-.also{padding:2rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted);max-width:40rem}
+.also{padding:2rem 0;border-top:1px solid var(--line);color:var(--muted)}
+.also p{max-width:40rem}
 .also strong{color:var(--ink)}
 .also a{font-weight:700;white-space:nowrap}
 
@@ -212,7 +218,7 @@ section{padding:6rem 0}
 .contact-actions{margin-top:2rem}
 
 /* Footer */
-footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid rgba(242,241,236,.1);padding:1.5rem 0;font-size:var(--fs-meta)}
+footer.dark{background:var(--black);color:var(--on-dark-muted);border-top:1px solid rgba(242,241,236,.1);padding:1.5rem 0;font-size:var(--fs-meta)}
 .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem 1.5rem}
 .footer-links{display:flex;gap:.25rem;list-style:none}
 .footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 .75rem;color:var(--on-dark-muted)!important;text-decoration:none}
@@ -223,10 +229,6 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
   .btn,.nav-links a,a{transition:color .15s ease-out,background-color .15s ease-out,border-color .15s ease-out}
 }
 
-@media (min-width:961px){
-  /* keep each service name and its email link beside the list as it scrolls */
-  .service > div:first-child{position:sticky;top:calc(var(--header-h) + 2rem);align-self:start}
-}
 @media (min-width:961px) and (max-width:1100px){
   .hero-inner{min-height:0;padding-top:3.5rem;padding-bottom:3rem}
   #hero h1{font-size:3.5rem}
@@ -239,11 +241,9 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
   .hero-photo img{width:150%;max-width:none;height:auto;margin:-25% 0 0 -25%;-webkit-mask-image:none;mask-image:none}
   .hero-inner{min-height:0;padding-top:0;padding-bottom:3.5rem}
   .founder,.service,.contact-grid{grid-template-columns:1fr;gap:1.5rem}
-  /* single column: read about the service before the email link */
-  .service{gap:0}
-  .service > div:first-child{display:contents}
-  .service > div:last-child{margin-top:1.5rem}
-  .service .service-cta{order:2}
+  .service{grid-template-rows:none}
+  .service > div:nth-of-type(2),.service-cta{grid-column:auto;grid-row:auto}
+  .service > div:nth-of-type(2){margin-top:1.5rem}
 }
 @media (max-width:640px){
   :root{--header-h:64px}
@@ -255,6 +255,7 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
   section{padding:4rem 0}
   .clients{padding:2rem 0}
   .client-list{font-size:1.125rem;gap:.375rem 1.5rem}
+  .hero-photo{height:160px}
   .hero-actions{flex-direction:column}
   .hero-actions .btn{width:100%}
   .service{padding:2.25rem 0}
@@ -288,11 +289,11 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
   <div class="container hero-inner">
     <div class="hero-copy">
       <h1>AI, software and security work, led by the engineer you talk&nbsp;to.</h1>
-      <p class="lead">You work directly with Garry Welding: 25+ years in software engineering, bug bounty experience and access to Anthropic's Cyber Verification Program. Black Pug Ltd builds agentic AI systems, engineers software that lasts, and tests and secures what you already run.</p>
+      <p class="lead">You work directly with Garry Welding, founder of Black&nbsp;Pug&nbsp;Ltd: 25+ years in software engineering, and access to Anthropic's Cyber Verification Program for AI-assisted security research.</p>
       <div class="hero-actions">
-        <a href="mailto:info@blackpugltd.com?subject=Enquiry%20from%20blackpugltd.com" class="btn btn-primary">
+        <a href="mailto:info@blackpugltd.com?subject=Enquiry%20from%20blackpugltd.com&amp;body=What%20you're%20working%20on%3A%0D%0A%0D%0ATimescale%3A%0D%0A%0D%0AAny%20deadline%3A%0D%0A" class="btn btn-primary">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          Email us
+          Email Garry
         </a>
         <a href="#services" class="btn btn-secondary">
           See services
@@ -300,7 +301,7 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
         </a>
       </div>
       <p class="hero-alt">
-        Or write to <span class="addr">info@blackpugltd.com</span>
+        Or write to <a href="mailto:info@blackpugltd.com?subject=Enquiry%20from%20blackpugltd.com&amp;body=What%20you're%20working%20on%3A%0D%0A%0D%0ATimescale%3A%0D%0A%0D%0AAny%20deadline%3A%0D%0A">info@blackpugltd.com</a>
       </p>
     </div>
   </div>
@@ -327,9 +328,15 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
     <div>
       <h2>Garry Welding</h2>
       <p class="founder-role">Founder and lead consultant</p>
+      <ul class="founder-facts" role="list">
+        <li><strong>25+</strong> years in software engineering</li>
+        <li><strong>50+</strong> projects delivered</li>
+        <li><strong>6</strong> industry sectors</li>
+        <li>Based in the UK</li>
+      </ul>
     </div>
     <div class="founder-body measure">
-      <p>Garry has worked as a lead developer, team leader and head of department, delivering 50+ projects across six industry sectors. Today his work centres on AI and agentic systems, software engineering and security.</p>
+      <p>Garry has worked as a lead developer, team leader and head of department. Today his work centres on AI and agentic systems, software engineering and security.</p>
       <p>He leads every engagement himself and brings in trusted associates when a project needs more hands.</p>
       <p class="founder-link"><a href="https://www.linkedin.com/in/garry-welding/" target="_blank" rel="noopener noreferrer">Garry's full experience on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></p>
     </div>
@@ -347,7 +354,6 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
       <div>
         <h3>AI &amp; agentic development</h3>
         <p class="service-summary">AI agents and workflows that do real work inside your systems.</p>
-        <p class="service-cta"><a href="mailto:info@blackpugltd.com?subject=AI%20and%20agentic%20development%20enquiry"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email about AI work</a></p>
       </div>
       <div>
         <ul>
@@ -357,13 +363,13 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
           <li>Evaluations and testing, so you can measure how an AI system behaves before it ships.</li>
         </ul>
       </div>
+      <p class="service-cta"><a href="mailto:info@blackpugltd.com?subject=AI%20and%20agentic%20development%20enquiry&amp;body=What%20you're%20working%20on%3A%0D%0A%0D%0ATimescale%3A%0D%0A%0D%0AAny%20deadline%3A%0D%0A"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email about AI work</a><span class="cta-addr">or write to info@blackpugltd.com</span></p>
     </article>
 
     <article class="service">
       <div>
         <h3>Software engineering</h3>
         <p class="service-summary">Language-agnostic engineering and architecture for software that has to last.</p>
-        <p class="service-cta"><a href="mailto:info@blackpugltd.com?subject=Software%20engineering%20enquiry"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email about engineering work</a></p>
       </div>
       <div>
         <ul>
@@ -372,6 +378,7 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
           <li>Sector depth in insuretech (policy management, claims, broker portals, regulatory reporting), compliance and regulatory technology, and e&#8209;commerce (storefronts, catalogues, payments, marketplaces).</li>
         </ul>
       </div>
+      <p class="service-cta"><a href="mailto:info@blackpugltd.com?subject=Software%20engineering%20enquiry&amp;body=What%20you're%20working%20on%3A%0D%0A%0D%0ATimescale%3A%0D%0A%0D%0AAny%20deadline%3A%0D%0A"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email about engineering work</a><span class="cta-addr">or write to info@blackpugltd.com</span></p>
     </article>
 
     <article class="service">
@@ -379,7 +386,6 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
         <h3>Security &amp; certification</h3>
         <p class="service-summary">Find weaknesses before attackers do, and get ready for certification.</p>
         <p class="service-proof">Backed by hands-on bug bounty experience and access to Anthropic's Cyber Verification Program (CVP) for AI-assisted security research.</p>
-        <p class="service-cta"><a href="mailto:info@blackpugltd.com?subject=Security%20and%20certification%20enquiry"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email about security work</a></p>
       </div>
       <div>
         <ul>
@@ -389,9 +395,10 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
         </ul>
         <p class="service-note">We prepare you for certification. The certificate itself is issued by an accredited certification body.</p>
       </div>
+      <p class="service-cta"><a href="mailto:info@blackpugltd.com?subject=Security%20and%20certification%20enquiry&amp;body=What%20you're%20working%20on%3A%0D%0A%0D%0ATimescale%3A%0D%0A%0D%0AAny%20deadline%3A%0D%0A"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email about security work</a><span class="cta-addr">or write to info@blackpugltd.com</span></p>
     </article>
 
-    <p class="also"><strong>Also:</strong> help building and leading software teams, from hiring the right technical people to setting up the habits that help a team deliver and mentoring your team leads. <a href="mailto:info@blackpugltd.com?subject=Team%20building%20and%20leadership%20enquiry">Email about team building</a></p>
+    <div class="also"><p><strong>Also:</strong> help building and leading software teams, from hiring the right technical people to setting up the habits that help a team deliver and mentoring your team leads. <a href="mailto:info@blackpugltd.com?subject=Team%20building%20and%20leadership%20enquiry&amp;body=What%20you're%20working%20on%3A%0D%0A%0D%0ATimescale%3A%0D%0A%0D%0AAny%20deadline%3A%0D%0A">Email about team building</a></p></div>
   </div>
 </section>
 
@@ -400,13 +407,13 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
   <div class="container">
     <div class="contact-grid">
     <div>
-    <h2>Tell us what you need</h2>
-    <p class="lead measure">An AI build, an engineering problem or a security review: Garry reads every enquiry and replies within one business day.</p>
+    <h2>Tell Garry what you need</h2>
+    <p class="lead measure">An AI build, an engineering problem or a security review: Garry reads every enquiry and replies within one business day. If it's a good fit, he'll suggest a short call to scope the work.</p>
     <p class="contact-tip measure">Useful to include: what you're working on, your timescale and any deadline.</p>
     </div>
     <div>
     <div class="email-line">
-      <a class="email-addr" href="mailto:info@blackpugltd.com?subject=Enquiry%20from%20blackpugltd.com">info@blackpugltd.com</a>
+      <a class="email-addr" href="mailto:info@blackpugltd.com?subject=Enquiry%20from%20blackpugltd.com&amp;body=What%20you're%20working%20on%3A%0D%0A%0D%0ATimescale%3A%0D%0A%0D%0AAny%20deadline%3A%0D%0A">info@blackpugltd.com</a>
       <button type="button" class="btn btn-secondary btn-sm copy-btn" data-status="copyStatus" hidden>Copy address</button>
     </div>
     <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
