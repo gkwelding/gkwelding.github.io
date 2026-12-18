@@ -24,7 +24,7 @@ Senior, hands-on expertise from someone who has done the work: 25+ years in soft
 
 - A static single-page site (`index.html`) on GitHub Pages at www.blackpugltd.com (`CNAME`). There is no build step or framework. Inline CSS and a small amount of vanilla JS run the mobile nav.
 - `404/index.html` is a legacy WordPress/Elementor export, and `wp-content/` holds its assets. Neither is part of the current design.
-- Contact is by email (info@blackpugltd.com) and LinkedIn. There is no form or booking tool.
+- Contact is by email (info@blackpugltd.com) and LinkedIn. There is no form or booking tool. The info@ inbox stays; the owner decided against a personal address.
 
 ## Capabilities and Constraints
 
@@ -49,7 +49,7 @@ Company facts: Black Pug Ltd, registered in England & Wales, Company No. 1065777
 
 ## Evidence on Hand
 
-- Named past clients and organisations already on the live site: BBC, NatWest, First Direct, UK Ministry of Justice, Dixons Carphone, Mamas & Papas.
+- Named clients on the live site: BBC, NatWest, First Direct, UK Ministry of Justice, Dixons Carphone, Mamas & Papas. All were direct clients of Black Pug Ltd (owner confirmed, December 2026), so "Trusted by" is accurate.
 - Stats on the live site: 25+ years of experience, 50+ projects delivered, 6 industry sectors, 100% UK-based.
 - None exist: no testimonials, case studies, client logos, photos or press. Do not fabricate them. Ask before adding new claims.
 
