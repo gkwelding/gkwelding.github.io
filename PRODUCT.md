@@ -66,4 +66,4 @@ Company facts: Black Pug Ltd, registered in England & Wales, Company No. 1065777
 
 ## Accessibility & Inclusion
 
-No formal standard has been confirmed. The site already has a skip link, ARIA on the mobile menu, and Escape-to-close. Keep these.
+No formal standard has been confirmed. Keep the skip link, visible keyboard focus on dark and light sections, reduced-motion support and 44px tap targets. The site has no hamburger menu: About, Services and Contact stay visible in the header at every width.
