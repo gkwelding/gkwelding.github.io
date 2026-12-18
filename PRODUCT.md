@@ -52,6 +52,10 @@ Company facts: Black Pug Ltd, registered in England & Wales, Company No. 1065777
 - Named clients on the live site: BBC, NatWest, First Direct, UK Ministry of Justice, Dixons Carphone, Mamas & Papas. All were direct clients of Black Pug Ltd (owner confirmed, December 2026), so "Trusted by" is accurate.
 - Stats on the live site: 25+ years of experience, 50+ projects delivered, 6 industry sectors, 100% UK-based.
 - None exist: no testimonials, case studies, client logos, photos or press. Do not fabricate them. Ask before adding new claims.
+- Owner decisions, December 2026:
+  - The founder section stays text-only. Do not use `wp-content/uploads/2024/01/headshot.jpg`.
+  - No security qualifications are listed. Bug bounty experience and CVP access are the security proof.
+  - There is no public AI or agent artefact yet, so the AI service lists capabilities only.
 
 ## Product Principles
 

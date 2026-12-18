@@ -10,16 +10,24 @@
 <meta name="robots" content="index, follow">
 <meta name="author" content="Black Pug Ltd">
 <meta name="theme-color" content="#080808">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.blackpugltd.com/">
 <meta property="og:title" content="Black Pug Ltd | AI, Software Engineering &amp; Security Consultancy | United Kingdom">
 <meta property="og:description" content="Specialist IT consultancy for software engineering, AI and agentic development, insuretech, compliance, penetration testing, security audits, and Cyber Essentials and ISO 27001 readiness. Based in the United Kingdom.">
 <meta property="og:site_name" content="Black Pug Ltd">
+<meta property="og:image" content="https://www.blackpugltd.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Black Pug Ltd: AI, software engineering and security consultancy, beside a photo of a black pug">
 
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Black Pug Ltd | AI, Software Engineering &amp; Security | United Kingdom">
 <meta name="twitter:description" content="Specialist IT consultancy for software engineering, AI and agentic development, insuretech, compliance, penetration testing, and Cyber Essentials and ISO 27001 readiness.">
+<meta name="twitter:image" content="https://www.blackpugltd.com/assets/img/og-image.png">
+<meta name="twitter:image:alt" content="Black Pug Ltd: AI, software engineering and security consultancy, beside a photo of a black pug">
 
 <script type="application/ld+json">
 {
@@ -48,8 +56,11 @@
 </script>
 
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/schibsted-grotesk-400-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/schibsted-grotesk-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:700;font-display:swap;src:url("/assets/fonts/schibsted-grotesk-700-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:700;font-display:swap;src:url("/assets/fonts/schibsted-grotesk-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
@@ -60,7 +71,7 @@
   --paper:#eef3f2; /* pale tint of the logo sage */
   --surface:#fff;
   --muted:#545a58;
-  --line:#d9d6ce;
+  --line:#d3dcda;
   --teal:#2c6964;
   --teal-dark:#225450;
   --teal-light:#94c4be;
@@ -68,8 +79,7 @@
   --on-dark-muted:rgba(242,241,236,.72);
   --focus:var(--teal);
 
-  --font-display:"Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,sans-serif;
+  --font:"Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
 
   /* Type roles */
   --fs-meta:.875rem;
@@ -86,10 +96,10 @@
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{font-size:16px;scroll-padding-top:calc(var(--header-h) + 1rem);-webkit-text-size-adjust:100%}
-body{font-family:var(--font-body);font-size:var(--fs-body);line-height:1.65;color:var(--ink);background:var(--paper);accent-color:var(--teal)}
+body{font-family:var(--font);font-size:var(--fs-body);line-height:1.65;color:var(--ink);background:var(--paper);accent-color:var(--teal)}
 ::selection{background:var(--teal-light);color:var(--ink)}
 
-h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.1;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
 h1{font-size:var(--fs-h1);line-height:1.04}
 h2{font-size:var(--fs-h2)}
 h3{font-size:var(--fs-h3);line-height:1.2}
@@ -105,7 +115,7 @@ section{padding:6rem 0}
 .lead{font-size:var(--fs-lead);line-height:1.55;color:var(--muted)}
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-.skip-link{position:absolute;top:-100px;left:1rem;background:var(--teal-light);color:var(--ink);padding:.75rem 1rem;z-index:200;font-weight:600;border-radius:0 0 var(--radius) var(--radius)}
+.skip-link{position:absolute;top:-100px;left:1rem;background:var(--teal-light);color:var(--ink);padding:.75rem 1rem;z-index:200;font-weight:700;border-radius:0 0 var(--radius) var(--radius);--focus:var(--on-dark)}
 .skip-link:focus{top:0}
 .skip-link:hover{color:var(--ink)}
 
@@ -116,7 +126,7 @@ section{padding:6rem 0}
 .dark a:not(.btn):hover{color:var(--on-dark)}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.625rem;min-height:48px;padding:.75rem 1.5rem;border-radius:var(--radius);font-weight:600;font-size:1rem;line-height:1.2;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.625rem;min-height:48px;padding:.75rem 1.5rem;border-radius:var(--radius);font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
 .btn svg{width:20px;height:20px;flex-shrink:0}
 .btn:hover{text-decoration:none}
 .btn-primary{background:var(--teal);color:#fff}
@@ -127,73 +137,71 @@ section{padding:6rem 0}
 .btn-secondary:hover{background:var(--ink);color:var(--paper)}
 .dark .btn-secondary{color:var(--on-dark);border-color:rgba(242,241,236,.45)}
 .dark .btn-secondary:hover{background:var(--on-dark);color:var(--ink);border-color:var(--on-dark)}
+.btn-sm{min-height:44px;padding:.5rem 1.125rem;font-size:.9375rem}
 
 /* Header */
-#header{position:sticky;top:0;z-index:50;background:var(--black);border-bottom:1px solid rgba(242,241,236,.08)}
-#header nav{display:flex;align-items:center;justify-content:space-between;max-width:var(--max-w);height:var(--header-h);margin:0 auto;padding:0 1.5rem}
-.nav-logo{display:flex;align-items:center;gap:.75rem;font-weight:700;color:var(--on-dark)!important;text-decoration:none!important;font-family:var(--font-display);font-size:1.125rem}
+#header{position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(242,241,236,.08)}
+#header nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:var(--max-w);height:var(--header-h);margin:0 auto;padding:0 1.5rem}
+.nav-logo{display:flex;align-items:center;gap:.75rem;font-weight:700;font-size:1.125rem;color:var(--on-dark)!important;text-decoration:none!important}
 .nav-logo img{width:56px;height:56px;border-radius:50%}
 .nav-links{display:flex;list-style:none;gap:.5rem;align-items:center}
-.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 .875rem;color:var(--on-dark-muted)!important;font-size:.9375rem;font-weight:500;text-decoration:none}
-.nav-links a:hover,.nav-links a[aria-current]{color:var(--on-dark)!important;text-decoration:underline;text-decoration-color:var(--teal-light);text-underline-offset:.45em;text-decoration-thickness:2px}
-.menu-toggle{display:none;align-items:center;justify-content:center;width:48px;height:48px;background:none;border:none;cursor:pointer;color:var(--on-dark);border-radius:var(--radius)}
-
-/* Mobile nav */
-.mobile-nav{display:none;position:fixed;inset:0;z-index:100;flex-direction:column;align-items:stretch;justify-content:center;gap:.5rem;padding:5rem 1.5rem 2rem}
-.mobile-nav.open{display:flex}
-.mobile-nav a{display:flex;align-items:center;min-height:56px;font-family:var(--font-display);font-weight:700;font-size:2rem;color:var(--on-dark)!important;text-decoration:none;border-bottom:1px solid rgba(242,241,236,.12)}
-.mobile-nav a:hover{color:var(--teal-light)!important}
-.mobile-close{position:absolute;top:12px;right:1rem;display:flex;align-items:center;justify-content:center;width:48px;height:48px;background:none;border:none;color:var(--on-dark);cursor:pointer;border-radius:var(--radius)}
+.nav-links a:not(.btn){display:inline-flex;align-items:center;min-height:44px;padding:0 .875rem;color:var(--on-dark-muted)!important;font-size:.9375rem;text-decoration:none}
+.nav-links a:not(.btn):hover{color:var(--on-dark)!important}
+.nav-links a[aria-current]{color:var(--on-dark)!important;text-decoration:underline;text-decoration-color:var(--teal-light);text-underline-offset:.45em;text-decoration-thickness:2px}
+.nav-links li:last-child{margin-left:.5rem}
 
 /* Hero */
 #hero{position:relative;overflow:hidden;padding:0}
-.hero-inner{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;min-height:min(44rem,calc(100svh - var(--header-h)));padding-top:5rem;padding-bottom:4rem}
+.hero-inner{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;min-height:min(40rem,calc(100svh - var(--header-h) - 7rem));padding-top:5rem;padding-bottom:4.5rem}
 .hero-copy{max-width:min(36rem,52%)}
-.hero-photo{position:absolute;inset:0 0 0 max(46%,calc(100% - 56rem));margin:0}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:45% 45%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28%);mask-image:linear-gradient(90deg,transparent 0,#000 28%)}
-#hero h1{margin-bottom:1.5rem}
+/* anchored to the content column so wide monitors don't open a gap */
+.hero-photo{position:absolute;top:0;bottom:0;right:max(0px,calc(50% - 50rem));width:min(56rem,54%);margin:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:45% 45%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 28%,#000 88%,transparent 100%)}
+#hero h1{margin-bottom:1.5rem;width:min(44rem,60vw)}
 #hero .lead{color:var(--on-dark-muted);margin-bottom:2.25rem}
 .hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
-.hero-clients{margin-top:3.5rem;font-size:var(--fs-meta);color:var(--on-dark-muted);max-width:36rem}
-.hero-clients strong{color:var(--on-dark);font-weight:600}
+.hero-alt{margin-top:1.25rem;font-size:var(--fs-meta);color:var(--on-dark-muted)}
+
+/* Clients */
+.clients{padding:2.25rem 0;border-top:1px solid rgba(242,241,236,.1)}
+.clients-inner{display:flex;flex-wrap:wrap;align-items:baseline;gap:.75rem 2.5rem}
+.clients-label{font-size:var(--fs-meta);color:var(--on-dark-muted)}
+.client-list{display:flex;flex-wrap:wrap;gap:.5rem 2.25rem;list-style:none;font-size:1.25rem;font-weight:700;letter-spacing:-.01em;color:var(--on-dark)}
 
 /* About / founder */
-.founder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4rem;align-items:start}
-.founder h2{font-size:clamp(2.5rem,1.6rem + 3.6vw,4.25rem);line-height:1.02}
-.founder-role{margin-top:.75rem;color:var(--muted);font-size:var(--fs-meta)}
+.founder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem 4rem;align-items:start}
+.founder h2{font-size:clamp(2.25rem,1.5rem + 3vw,3.5rem);line-height:1.04}
+.founder-role{margin-top:.75rem;color:var(--muted)}
+.founder-link{margin-top:1.25rem;font-weight:700}
 .founder-body p{margin-bottom:1.25rem}
 .founder-body p:first-child{font-size:var(--fs-lead);line-height:1.55}
-.founder-body .ext{font-weight:600}
 
 /* Services */
 #services{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.services-head{margin-bottom:3.5rem}
-.services-head h2{margin-bottom:1rem}
-.service{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.5rem 4rem;padding:3rem 0;border-top:1px solid var(--line)}
-.service:last-of-type{border-bottom:1px solid var(--line)}
+.services-head{margin-bottom:3rem}
+.service,.also{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.5rem 4rem;padding:3rem 0;border-top:1px solid var(--line)}
 .service h3{margin-bottom:.75rem}
 .service-summary{color:var(--muted)}
-.service ul{list-style:none;display:grid;gap:1rem}
+.service ul{list-style:none;display:grid;gap:1rem;max-width:38rem}
 .service li{position:relative;padding-left:1.5rem}
 .service li::before{content:"";position:absolute;left:0;top:.7em;width:.5rem;height:.5rem;border-radius:50%;background:var(--teal)}
-.service-note{margin-top:1.25rem;font-size:var(--fs-meta);color:var(--muted)}
-.also{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.5rem 4rem;margin-top:3.5rem;padding:2rem;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+.service-note{margin-top:1.25rem;font-size:var(--fs-meta);color:var(--muted);max-width:38rem}
+.service-cta{margin-top:1.5rem;font-weight:700}
+.also{border-bottom:1px solid var(--line)}
 .also h3{font-size:1.25rem}
 .also p{color:var(--muted);margin-bottom:.75rem}
 .also ul{padding-left:1.25rem;display:grid;gap:.375rem}
 .also li::marker{color:var(--teal)}
 
 /* Contact */
-.contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:4rem;align-items:start}
 #contact h2{margin-bottom:1.25rem}
-#contact .lead{color:var(--on-dark-muted);margin-bottom:2.5rem}
-.email-line{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;margin-bottom:1.75rem}
-.email-addr{font-family:var(--font-display);font-weight:700;letter-spacing:-.02em;font-size:clamp(1.5rem,1.1rem + 1.6vw,2.25rem);color:var(--on-dark)!important;text-decoration-color:var(--teal-light)!important;overflow-wrap:anywhere}
-.copy-btn{min-height:44px;padding:.5rem 1rem;font-size:var(--fs-meta)}
-.copy-status{flex-basis:100%;min-height:1.5em;font-size:var(--fs-meta);color:var(--teal-light)}
-.contact-actions{display:flex;flex-wrap:wrap;gap:1rem}
-.contact-facts{display:grid;gap:1.5rem;padding-top:.5rem;font-size:var(--fs-meta);color:var(--on-dark-muted)}
-.contact-facts dt{color:var(--on-dark);font-weight:600;margin-bottom:.25rem}
+#contact .lead{color:var(--on-dark-muted);margin-bottom:1rem}
+.contact-tip{color:var(--on-dark-muted);margin-bottom:2.5rem}
+.email-line{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem}
+.email-addr{font-weight:700;letter-spacing:-.02em;font-size:clamp(1.5rem,1.1rem + 1.6vw,2.25rem);color:var(--on-dark)!important;text-decoration-color:var(--teal-light)!important;overflow-wrap:anywhere}
+.copy-status{font-size:var(--fs-meta);color:var(--teal-light)}
+.copy-status:not(:empty){margin-top:.75rem}
+.contact-actions{margin-top:2rem}
 
 /* Footer */
 footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid rgba(242,241,236,.1);padding:1.5rem 0;font-size:var(--fs-meta)}
@@ -209,55 +217,44 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
 
 @media (max-width:960px){
   .hero-copy{max-width:36rem}
-  .hero-photo{position:relative;inset:auto;height:clamp(260px,62vw,460px);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 65%,transparent 100%);mask-image:linear-gradient(180deg,#000 65%,transparent 100%)}
-  /* crop in on the pug's face: the photo is mostly empty black */
-  .hero-photo img{width:180%;max-width:none;height:auto;margin:-12% 0 0 -44%;-webkit-mask-image:none;mask-image:none}
+  #hero h1{width:auto}
+  /* crop in on the pug's head: the photo is mostly empty black */
+  .hero-photo{position:relative;top:auto;bottom:auto;right:auto;width:auto;height:clamp(200px,48vw,320px);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 65%,transparent 100%);mask-image:linear-gradient(180deg,#000 65%,transparent 100%)}
+  .hero-photo img{width:150%;max-width:none;height:auto;margin:-25% 0 0 -25%;-webkit-mask-image:none;mask-image:none}
   .hero-inner{min-height:0;padding-top:0;padding-bottom:3.5rem}
-  .founder,.service,.also,.contact-grid{grid-template-columns:1fr;gap:1.5rem}
-  .founder{gap:2rem}
-  .contact-grid{gap:3rem}
+  .founder,.service,.also{grid-template-columns:1fr;gap:1.5rem}
 }
 @media (max-width:640px){
   :root{--header-h:64px}
-  .nav-links{display:none}
-  .menu-toggle{display:inline-flex}
+  .nav-links li:not(:last-child){display:none}
+  .nav-links li:last-child{margin-left:0}
   .nav-logo img{width:48px;height:48px}
   section{padding:4rem 0}
-  .hero-actions,.contact-actions{flex-direction:column}
+  .clients{padding:2rem 0}
+  .client-list{font-size:1.125rem;gap:.375rem 1.5rem}
+  .hero-actions{flex-direction:column}
   .hero-actions .btn,.contact-actions .btn{width:100%}
-  .hero-clients{margin-top:2.5rem}
-  .service{padding:2.25rem 0}
-  .also{padding:1.5rem}
+  .service,.also{padding:2.25rem 0}
   .footer-inner{flex-direction:column;align-items:flex-start}
   .footer-links{margin-left:-.75rem}
+}
+@media (max-width:380px){
+  .nav-logo span{display:none}
 }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 
-<!-- Mobile nav -->
-<div class="mobile-nav dark" id="mobileNav" role="dialog" aria-modal="true" aria-label="Menu">
-  <button class="mobile-close" id="mobileClose" aria-label="Close menu">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-  </button>
-  <a href="#about">About</a>
-  <a href="#services">Services</a>
-  <a href="#contact">Contact</a>
-</div>
-
 <!-- Header -->
 <header id="header" class="dark">
   <nav aria-label="Main">
-    <a href="/" class="nav-logo"><img src="/wp-content/uploads/2024/01/logo-1-300x300.png" alt="" width="56" height="56">Black Pug Ltd</a>
+    <a href="/" class="nav-logo"><img src="/wp-content/uploads/2024/01/logo-1-300x300.png" alt="" width="56" height="56"><span>Black Pug Ltd</span></a>
     <ul class="nav-links" role="list">
       <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="btn btn-primary btn-sm">Contact</a></li>
     </ul>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
   </nav>
 </header>
 
@@ -282,8 +279,23 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M19 12l-7 7-7-7"/></svg>
         </a>
       </div>
-      <p class="hero-clients"><strong>Trusted by</strong> BBC, NatWest, First Direct, UK Ministry of Justice, Dixons Carphone and Mamas&nbsp;&amp;&nbsp;Papas.</p>
+      <p class="hero-alt">Or write to <a href="mailto:info@blackpugltd.com?subject=Enquiry%20from%20blackpugltd.com">info@blackpugltd.com</a></p>
     </div>
+  </div>
+</section>
+
+<!-- Clients -->
+<section class="clients dark" aria-label="Clients">
+  <div class="container clients-inner">
+    <p class="clients-label">Trusted by</p>
+    <ul class="client-list" role="list">
+      <li>BBC</li>
+      <li>NatWest</li>
+      <li>First Direct</li>
+      <li>UK Ministry of Justice</li>
+      <li>Dixons Carphone</li>
+      <li>Mamas &amp; Papas</li>
+    </ul>
   </div>
 </section>
 
@@ -293,12 +305,11 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
     <div>
       <h2>Garry Welding</h2>
       <p class="founder-role">Founder and lead consultant, Black Pug Ltd</p>
+      <p class="founder-link"><a href="https://www.linkedin.com/in/garry-welding/" target="_blank" rel="noopener noreferrer">Garry on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></p>
     </div>
     <div class="founder-body measure">
-      <p>Garry has spent more than 25 years in software engineering, as a lead developer, team leader and head of department. Today his work centres on AI and agentic systems, software engineering and security.</p>
-      <p>On security work he brings hands-on bug bounty experience and access to Anthropic's Cyber Verification Program (CVP) for AI-assisted security research.</p>
-      <p>Garry leads every engagement himself and brings in trusted associates when a project needs more hands.</p>
-      <p><a class="ext" href="https://www.linkedin.com/in/garry-welding/" target="_blank" rel="noopener noreferrer">Garry on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      <p>Garry has worked as a lead developer, team leader and head of department. Today his work centres on AI and agentic systems, software engineering and security.</p>
+      <p>He leads every engagement himself and brings in trusted associates when a project needs more hands.</p>
     </div>
   </div>
 </section>
@@ -306,9 +317,8 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
 <!-- Services -->
 <section id="services">
   <div class="container">
-    <div class="services-head measure">
+    <div class="services-head">
       <h2>Services</h2>
-      <p class="lead">Senior, hands-on help in three areas.</p>
     </div>
 
     <article class="service">
@@ -316,12 +326,15 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
         <h3>AI &amp; agentic development</h3>
         <p class="service-summary">AI agents and workflows that do real work inside your systems.</p>
       </div>
-      <ul>
-        <li>Agents built on Claude and other large language models, using tool use and MCP integrations to work with your data and services.</li>
-        <li>Agentic workflows and automation pipelines connected to the systems you already run.</li>
-        <li>LLM-powered features added to existing products.</li>
-        <li>Evaluations and testing, so you can measure how an AI system behaves before it ships.</li>
-      </ul>
+      <div>
+        <ul>
+          <li>Agents built on Claude and other large language models, using tool use and MCP integrations to work with your data and services.</li>
+          <li>Agentic workflows and automation pipelines connected to the systems you already run.</li>
+          <li>LLM-powered features added to existing products.</li>
+          <li>Evaluations and testing, so you can measure how an AI system behaves before it ships.</li>
+        </ul>
+        <p class="service-cta"><a href="mailto:info@blackpugltd.com?subject=AI%20and%20agentic%20development%20enquiry">Ask about AI work</a></p>
+      </div>
     </article>
 
     <article class="service">
@@ -329,13 +342,14 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
         <h3>Software engineering</h3>
         <p class="service-summary">Language-agnostic engineering and architecture for software that has to last.</p>
       </div>
-      <ul>
-        <li>Building and extending maintainable applications with modern tooling and AI-assisted workflows.</li>
-        <li>Architecture consultancy: stack selection, system design reviews and long-term technical direction.</li>
-        <li>Insuretech: policy management, claims processing, broker portals and regulatory reporting.</li>
-        <li>Compliance and regulatory technology that keeps you audit-ready.</li>
-        <li>E-commerce: custom storefronts, product catalogues, payment integrations and marketplaces.</li>
-      </ul>
+      <div>
+        <ul>
+          <li>Building and extending maintainable applications with modern tooling and AI-assisted workflows.</li>
+          <li>Architecture consultancy: stack selection, system design reviews and long-term technical direction.</li>
+          <li>Sector depth in insuretech (policy management, claims, broker portals, regulatory reporting), compliance and regulatory technology, and e-commerce (storefronts, catalogues, payments, marketplaces).</li>
+        </ul>
+        <p class="service-cta"><a href="mailto:info@blackpugltd.com?subject=Software%20engineering%20enquiry">Ask about engineering work</a></p>
+      </div>
     </article>
 
     <article class="service">
@@ -347,17 +361,18 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
         <ul>
           <li>Penetration testing of your applications, APIs and infrastructure.</li>
           <li>Code and configuration audits, with clear, prioritised findings and practical fixes.</li>
-          <li>Backed by hands-on bug bounty experience and access to Anthropic's Cyber Verification Program for AI-assisted security research.</li>
+          <li>Backed by hands-on bug bounty experience and access to Anthropic's Cyber Verification Program (CVP) for AI-assisted security research.</li>
           <li>Readiness for Cyber Essentials, Cyber Essentials Plus and ISO 27001: gap analysis, policy writing, technical controls and audit preparation.</li>
         </ul>
         <p class="service-note">We prepare you for certification. The certificate itself is issued by an accredited certification body.</p>
+        <p class="service-cta"><a href="mailto:info@blackpugltd.com?subject=Security%20and%20certification%20enquiry">Ask about security work</a></p>
       </div>
     </article>
 
     <div class="also">
       <h3>Also: building and leading software teams</h3>
       <div>
-        <p>Drawing on Garry's time as a lead developer, team leader and head of department:</p>
+        <p>Drawing on Garry's experience building and leading teams:</p>
         <ul>
           <li>Finding and hiring the right technical people.</li>
           <li>Setting up the processes and habits that help a team deliver.</li>
@@ -370,36 +385,21 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
 
 <!-- Contact -->
 <section id="contact" class="dark">
-  <div class="container contact-grid">
-    <div>
-      <h2>Tell us what you need</h2>
-      <p class="lead measure">An AI build, an engineering problem or a security review: email us and we'll reply within one business day.</p>
-      <div class="email-line">
-        <a class="email-addr" href="mailto:info@blackpugltd.com?subject=Enquiry%20from%20blackpugltd.com">info@blackpugltd.com</a>
-        <button type="button" class="btn btn-secondary copy-btn" id="copyEmail" hidden>Copy address</button>
-        <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
-      </div>
-      <div class="contact-actions">
-        <a href="mailto:info@blackpugltd.com?subject=Enquiry%20from%20blackpugltd.com" class="btn btn-primary">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          Email us
-        </a>
-        <a href="https://www.linkedin.com/in/garry-welding/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          Message Garry on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
-        </a>
-      </div>
+  <div class="container">
+    <h2>Tell us what you need</h2>
+    <p class="lead measure">An AI build, an engineering problem or a security review: email us and we'll reply within one business day.</p>
+    <p class="contact-tip measure">Useful to include: what you're working on, your timescale and any deadline.</p>
+    <div class="email-line">
+      <a class="email-addr" href="mailto:info@blackpugltd.com?subject=Enquiry%20from%20blackpugltd.com">info@blackpugltd.com</a>
+      <button type="button" class="btn btn-secondary btn-sm" id="copyEmail" hidden>Copy address</button>
     </div>
-    <dl class="contact-facts">
-      <div>
-        <dt>Registered office</dt>
-        <dd>71-75 Shelton Street, Covent Garden, London, WC2H&nbsp;9JQ</dd>
-      </div>
-      <div>
-        <dt>Company</dt>
-        <dd>Black Pug Ltd, registered in England &amp; Wales, company no. 10657772</dd>
-      </div>
-    </dl>
+    <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+    <div class="contact-actions">
+      <a href="https://www.linkedin.com/in/garry-welding/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        Message Garry on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -408,7 +408,10 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
 <!-- Footer -->
 <footer>
   <div class="container footer-inner">
-    <p>&copy; 2026 Black Pug Ltd &middot; Registered in England &amp; Wales &middot; Company no. 10657772</p>
+    <div>
+      <p>&copy; 2026 Black Pug Ltd &middot; Registered in England &amp; Wales &middot; Company no. 10657772</p>
+      <p>Registered office: 71-75 Shelton Street, Covent Garden, London, WC2H&nbsp;9JQ</p>
+    </div>
     <ul class="footer-links" role="list">
       <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
@@ -418,32 +421,6 @@ footer{background:var(--black);color:var(--on-dark-muted);border-top:1px solid r
 </footer>
 
 <script>
-const toggle = document.getElementById('menuToggle');
-const nav = document.getElementById('mobileNav');
-const closeBtn = document.getElementById('mobileClose');
-const outside = [document.getElementById('header'), document.getElementById('main'), document.querySelector('footer')];
-
-function openNav() {
-  nav.classList.add('open');
-  toggle.setAttribute('aria-expanded', 'true');
-  document.body.style.overflow = 'hidden';
-  outside.forEach(el => { el.inert = true; });
-  closeBtn.focus();
-}
-function closeNav(returnFocus) {
-  if (!nav.classList.contains('open')) return;
-  nav.classList.remove('open');
-  toggle.setAttribute('aria-expanded', 'false');
-  document.body.style.overflow = '';
-  outside.forEach(el => { el.inert = false; });
-  if (returnFocus) toggle.focus();
-}
-
-toggle.addEventListener('click', openNav);
-closeBtn.addEventListener('click', () => closeNav(true));
-nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closeNav(false)));
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(true); });
-
 // Copy email: only shown where the Clipboard API exists (HTTPS)
 const copyBtn = document.getElementById('copyEmail');
 const copyStatus = document.getElementById('copyStatus');
@@ -461,8 +438,8 @@ if (navigator.clipboard) {
   });
 }
 
-// Mark the section in view in the desktop nav
-const navLinks = document.querySelectorAll('.nav-links a');
+// Mark the section in view in the nav
+const navLinks = document.querySelectorAll('.nav-links a:not(.btn)');
 const spy = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
